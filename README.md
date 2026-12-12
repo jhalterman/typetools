@@ -199,6 +199,10 @@ org.osgi.framework.system.packages.extra=sun.reflect
 
 JavaDocs are available [here](https://jodah.net/typetools/javadoc).
 
+## Contributing
+
+Looking to contribute? Please read [CONTRIBUTING.md](./CONTRIBUTING.md) first.
+
 ## License
 
 Copyright Jonathan Halterman and friends. Released under the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0.html).
