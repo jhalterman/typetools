@@ -166,9 +166,9 @@ class TypeResolverTest {
   @Test
   void shouldResolveArgumentsForRepoImplCFromRepoImplB() {
     Class<?>[] types = TypeResolver.resolveRawArguments(RepoImplC.class, RepoImplB.class);
-    assertThat(types[0]).isEqualTo(Unknown.class);
+    assertThat(types[0]).isEqualTo(List.class);
     assertThat(types[1]).isEqualTo(HashSet.class);
-    assertThat(types[2]).isEqualTo(Unknown.class);
+    assertThat(types[2]).isEqualTo(Map.class);
   }
 
   @Test
@@ -183,10 +183,10 @@ class TypeResolverTest {
   @Test
   void shouldResolveArgumentsForIRepoFromRepoImplC() {
     Class<?>[] types = TypeResolver.resolveRawArguments(IRepo.class, RepoImplC.class);
-    assertThat(types[0]).isEqualTo(Unknown.class);
-    assertThat(types[1]).isEqualTo(Unknown.class);
+    assertThat(types[0]).isEqualTo(Map.class);
+    assertThat(types[1]).isEqualTo(List.class);
     assertThat(types[2]).isEqualTo(Vector.class);
-    assertThat(types[3]).isEqualTo(Unknown.class);
+    assertThat(types[3]).isEqualTo(Set.class);
   }
 
   @Test
@@ -199,7 +199,7 @@ class TypeResolverTest {
   @Test
   void shouldResolveArgumentsForRepoImplBFromRepoImplA() {
     Class<?>[] types = TypeResolver.resolveRawArguments(RepoImplB.class, RepoImplA.class);
-    assertThat(types[0]).isEqualTo(Unknown.class);
+    assertThat(types[0]).isEqualTo(Map.class);
     assertThat(types[1]).isEqualTo(ArrayList.class);
   }
 
@@ -218,6 +218,10 @@ class TypeResolverTest {
   }
 
   static class TypeArrayNonClassImpl extends TypeArrayFixture<Closeable> {
+  }
+
+  static class ParameterizedBoundFixture<T extends List<String>> {
+    T[] values;
   }
 
   static class TypeListFixture<T> {
@@ -242,6 +246,25 @@ class TypeResolverTest {
 
     Class<?> arg = TypeResolver.resolveRawClass(arrayField, TypeArrayImpl.class);
     assertThat(arg).isEqualTo(String[].class);
+  }
+
+  @Test
+  void shouldResolveRawArgumentFromParameterizedBound() {
+    assertThat(TypeResolver.resolveRawArgument(ParameterizedBoundFixture.class, ParameterizedBoundFixture.class))
+        .isEqualTo(List.class);
+  }
+
+  @Test
+  void shouldResolveGenericArrayWithParameterizedBound() throws ReflectiveOperationException {
+    Field field = ParameterizedBoundFixture.class.getDeclaredField("values");
+    assertThat(TypeResolver.resolveRawClass(field.getGenericType(), ParameterizedBoundFixture.class))
+        .isEqualTo(field.getType());
+  }
+
+  @Test
+  void shouldKeepUnboundedTypeVariableUnknown() {
+    assertThat(TypeResolver.resolveRawArgument(TypeArrayFixture.class, TypeArrayFixture.class))
+        .isEqualTo(Unknown.class);
   }
 
   @Test

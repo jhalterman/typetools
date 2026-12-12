@@ -369,12 +369,11 @@ public final class TypeResolver {
       return Array.newInstance(component, 0).getClass();
     } else if (genericType instanceof TypeVariable) {
       TypeVariable<?> variable = (TypeVariable<?>) genericType;
-      genericType = getTypeVariableMap(subType, functionalInterface).get(variable);
-      genericType = genericType == null ? resolveBound(variable)
-          : resolveRawClass(genericType, subType, functionalInterface);
+      Type resolved = getTypeVariableMap(subType, functionalInterface).get(variable);
+      return resolveRawClass(resolved == null ? resolveBound(variable) : resolved, subType, functionalInterface);
     }
 
-    return genericType instanceof Class ? (Class<?>) genericType : Unknown.class;
+    return Unknown.class;
   }
 
   private static Type reify(final Type genericType, final Map<TypeVariable<?>, Type> typeVariableTypeMap) {
