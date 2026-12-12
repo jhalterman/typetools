@@ -337,6 +337,15 @@ class TypeResolverTest {
   }
 
   @Test
+  void shouldReturnUnknownWhenResolvingRawClassOfWildcard() throws Exception {
+    Method method = WildcardWithBoundFixture.class.getMethod("getNumberList");
+    ParameterizedType returnType = (ParameterizedType) method.getGenericReturnType();
+    Type wildcard = returnType.getActualTypeArguments()[0];
+
+    assertThat(TypeResolver.resolveRawClass(wildcard, WildcardWithBoundFixture.class)).isEqualTo(Unknown.class);
+  }
+
+  @Test
   void shouldReifyWildcardToUpperBound() throws Exception {
     Type type = TypeResolver.reify( //
         WildcardWithBoundFixture.class.getMethod("getNumberList").getGenericReturnType(), //
