@@ -22,4 +22,5 @@ jobs:
       - name: Build with Devcontainer
         uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca #v0.3.1900000450
         with:
+          imageName: "mcr.microsoft.com/devcontainers/base:ubuntu26.04"
           runCmd: mvn verify
