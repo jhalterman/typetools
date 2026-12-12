@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<toolchains
+        xsi:schemaLocation="http://maven.apache.org/TOOLCHAINS/1.1.0 https://maven.apache.org/xsd/toolchains-1.1.0.xsd"
+        xmlns="http://maven.apache.org/TOOLCHAINS/1.1.0"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <toolchain>
+        <type>jdk</type>
+        <provides>
+            <lts>true</lts>
+            <version>25</version>
+        </provides>
+        <configuration>
+            <jdkHome>/usr/lib/jvm/temurin-25-jdk-amd64</jdkHome>
+        </configuration>
+    </toolchain>
+    <toolchain>
+        <type>jdk</type>
+        <provides>
+            <lts>true</lts>
+            <version>21</version>
+        </provides>
+        <configuration>
+            <jdkHome>/usr/lib/jvm/temurin-21-jdk-amd64</jdkHome>
+        </configuration>
+    </toolchain>
+    <toolchain>
+        <type>jdk</type>
+        <provides>
+            <lts>true</lts>
+            <version>17</version>
+        </provides>
+        <configuration>
+            <jdkHome>/usr/lib/jvm/temurin-17-jdk-amd64</jdkHome>
+        </configuration>
+    </toolchain>
+    <toolchain>
+        <type>jdk</type>
+        <provides>
+            <lts>true</lts>
+            <version>11</version>
+        </provides>
+        <configuration>
+            <jdkHome>/usr/lib/jvm/temurin-11-jdk-amd64</jdkHome>
+        </configuration>
+    </toolchain>
+    <toolchain>
+        <type>jdk</type>
+        <provides>
+            <lts>true</lts>
+            <!-- Must be 8, not 1.8-->
+            <version>8</version>
+        </provides>
+        <configuration>
+            <jdkHome>/usr/lib/jvm/temurin-8-jdk-amd64</jdkHome>
+        </configuration>
+    </toolchain>
+</toolchains>

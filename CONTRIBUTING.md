@@ -14,7 +14,7 @@ Pull requests for bugs related to existing features are always welcome.
 ## Contributing Features
 
 If you have an idea for a new feature, the best place to start is not with a pull
-request but rather  by opening an issue describing how the feature or API change
+request but rather by opening an issue describing how the feature or API change
 should work and why you think it is necessary. The reason we suggest starting
 with an issue rather than a pull request is that we like to make sure every
 feature and API change is widely useful and a good fit for the library, and 
@@ -26,9 +26,16 @@ the feature for implementation.
 
 # Building
 
-To build the projects you must have JDKs, 1.8, 11, 17, 21, and 25 installed.
+## Devcontainer
 
-For example:
+Start the provided container with the tool of your choice. Then run the tests
+using `mvn verify`.
+
+## Locally
+
+To build the projects you must have JDKs, 8, 11, 17, 21, and 25 installed.
+
+For example on Ubuntu:
 
 ```shell
 sudo apt install temurin-8-jdk temurin-11-jdk temurin-17-jdk temurin-21-jdk temurin-25-jdk
@@ -97,11 +104,7 @@ must be 8, not 1.8.
 </toolchains>
 ```
 
-To run the tests:
-
-```shell
-mvn verify
-```
+Then run the tests with `mvn verify`.
 
 # Code formatting
 

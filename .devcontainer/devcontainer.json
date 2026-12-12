@@ -1,0 +1,7 @@
+{
+  "name": "typetools",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  postCreateCommand: "mkdir $HOME/.m2 && cp /maven/toolchains.xml $HOME/.m2/toolchains.xml"
+}

@@ -2,7 +2,9 @@ name: build
 
 permissions: {}
 
-on: [push, pull_request]
+on:
+  - push
+  - pull_request
 
 
 env:
@@ -35,5 +37,5 @@ jobs:
             25
           cache: 'maven'
 
-      - name: Build with maven
+      - name: Build with Maven
         run: mvn verify
